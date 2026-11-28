@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabby</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div class="brand">
+        <img src="../icons/icon.svg" alt="" width="26" height="26">
+        <h1>Tabby</h1>
+        <span id="tab-count" class="pill">0 tabs</span>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Which tabs to act on">
+        <button type="button" role="radio" data-scope="current" aria-checked="true">This window</button>
+        <button type="button" role="radio" data-scope="all" aria-checked="false">All windows</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Tidy tabs</h2>
+      <p class="sub">Group open tabs into colored, named categories.</p>
+      <div id="chips" class="chips" aria-label="Groups Tabby will make"></div>
+      <button id="btn-tidy" class="btn primary" type="button">Tidy tabs into groups</button>
+      <button id="btn-ungroup" class="link" type="button">Ungroup all</button>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Duplicate tabs</h2>
+        <span id="dup-badge" class="badge">None</span>
+      </div>
+      <p class="sub">Close repeated URLs. Tabby keeps pinned, active and playing tabs.</p>
+      <button id="btn-dupes" class="btn" type="button">Close duplicates</button>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Inactive tabs</h2>
+        <span id="stale-badge" class="badge">None</span>
+      </div>
+      <label class="days">
+        Older than
+        <input id="days" type="number" min="1" max="365" step="1" inputmode="numeric" aria-label="Days of inactivity">
+        days
+      </label>
+      <div id="presets" class="presets" aria-label="Quick day presets">
+        <button type="button" data-days="1">1d</button>
+        <button type="button" data-days="3">3d</button>
+        <button type="button" data-days="7">7d</button>
+        <button type="button" data-days="14">14d</button>
+        <button type="button" data-days="30">30d</button>
+      </div>
+      <button id="btn-stale" class="btn" type="button">Close inactive tabs</button>
+    </section>
+
+    <details class="card options">
+      <summary>Options</summary>
+      <label><input id="opt-pinned" type="checkbox"> Protect pinned tabs</label>
+      <label><input id="opt-collapse" type="checkbox"> Collapse groups after tidying</label>
+      <label><input id="opt-other" type="checkbox"> Group other tabs into "Other"</label>
+    </details>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
